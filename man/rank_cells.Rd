@@ -33,9 +33,9 @@ invariance value for each gene later with \code{rank_invariance()}.
 rank_cells(sce_zero_test, group_col = "group")
 }
 \seealso{
-Other invariance functions: 
-\code{\link{rank_group}()},
-\code{\link{rank_invariance_express}()},
-\code{\link{rank_invariance}()}
+Other invariance functions:
+\code{\link[=rank_group]{rank_group()}},
+\code{\link[=rank_invariance]{rank_invariance()}},
+\code{\link[=rank_invariance_express]{rank_invariance_express()}}
 }
 \concept{invariance functions}

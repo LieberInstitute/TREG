@@ -27,13 +27,34 @@
 #' @importFrom Matrix rowMeans
 rank_invariance <- function(group_rank, cell_rank) {
     ## check inputs
-    stopifnot(is.list(group_rank))
-    stopifnot(is.list(cell_rank))
+    if (!is.list(group_rank)) {
+        cli::cli_abort(
+            "{.arg group_rank} must be a {.cls list}, such as the output of
+            {.fn rank_group}."
+        )
+    }
+    if (!is.list(cell_rank)) {
+        cli::cli_abort(
+            "{.arg cell_rank} must be a {.cls list}, such as the output of
+            {.fn rank_cells}."
+        )
+    }
 
-    if (length(group_rank) != length(cell_rank)) stop("`group_rank` and `cell_rank` lengths don't match. Did you use the same groups to calculate these values?")
+    if (length(group_rank) != length(cell_rank)) {
+        cli::cli_abort(c(
+            "{.arg group_rank} and {.arg cell_rank} must have the same length.",
+            "x" = "{.arg group_rank} has length {length(group_rank)} and
+            {.arg cell_rank} has length {length(cell_rank)}.",
+            "i" = "Did you use the same groups to calculate these values?"
+        ))
+    }
 
     ## Warn if group names don't match
-    if (any(names(group_rank) != names(cell_rank))) warning("`group_rank` and `cell_rank` names don't match")
+    if (any(names(group_rank) != names(cell_rank))) {
+        cli::cli_warn(
+            "The names of {.arg group_rank} and {.arg cell_rank} don't match."
+        )
+    }
 
     rank_diff <- purrr::map2(cell_rank, group_rank, ~ sweep(.x, 1, STATS = .y, FUN = "-"))
 

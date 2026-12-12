@@ -48,7 +48,7 @@ filter_prop_zero(prop_zero, cutoff = 0.59, na.rm = FALSE)
 
 }
 \seealso{
-Other Proportion Zero functions: 
-\code{\link{get_prop_zero}()}
+Other Proportion Zero functions:
+\code{\link[=get_prop_zero]{get_prop_zero()}}
 }
 \concept{Proportion Zero functions}

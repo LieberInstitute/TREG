@@ -37,20 +37,45 @@
 #'
 #' @family Proportion Zero functions
 filter_prop_zero <- function(prop_zero_df, cutoff = 0.9, na.rm = TRUE) {
-    stopifnot(is.data.frame(prop_zero_df))
-    stopifnot(!is.null(rownames(prop_zero_df)))
-    stopifnot(is.numeric(unlist(prop_zero_df)))
-    stopifnot(is.numeric(cutoff))
-    stopifnot(cutoff <= 1)
+    if (!is.data.frame(prop_zero_df)) {
+        cli::cli_abort(c(
+            "{.arg prop_zero_df} must be a {.cls data.frame}, such as the
+            output of {.fn get_prop_zero}.",
+            "x" = "You provided an object of class {.cls {class(prop_zero_df)}}."
+        ))
+    }
+    if (is.null(rownames(prop_zero_df))) {
+        cli::cli_abort("{.arg prop_zero_df} must have gene names as row names.")
+    }
+    if (!is.numeric(unlist(prop_zero_df))) {
+        cli::cli_abort(
+            "{.arg prop_zero_df} must have at least one column and only
+            numeric columns."
+        )
+    }
+    if (!is.numeric(cutoff) || length(cutoff) != 1) {
+        cli::cli_abort("{.arg cutoff} must be a single number.")
+    }
+    if (cutoff > 1) {
+        cli::cli_abort(c(
+            "{.arg cutoff} must be at most 1, since it is a proportion.",
+            "x" = "You provided {cutoff}."
+        ))
+    }
 
     max_prop_zero <- apply(prop_zero_df, 1, max, na.rm = na.rm)
     if (any(is.na(max_prop_zero))) {
-        warning("NAs present in Max prop zero")
+        cli::cli_warn(
+            "{sum(is.na(max_prop_zero))} gene{?s} with {.val NA} as their
+            maximum proportion of zeros {?was/were} dropped."
+        )
         max_prop_zero <- max_prop_zero[!is.na(max_prop_zero)]
     }
     filter_prop <- max_prop_zero[max_prop_zero < cutoff]
 
-    if (length(filter_prop) == 0) warning("The provided cutoff (", cutoff, ") filters out every gene")
+    if (length(filter_prop) == 0) {
+        cli::cli_warn("The provided {.arg cutoff} ({cutoff}) filters out every gene.")
+    }
 
     return(names(filter_prop))
 }

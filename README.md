@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# TREG <a href="http://research.libd.org/TREG/"><img src="man/figures/logo.png" align="right" height="139" alt="TREG website" /></a>
+# TREG <a href="https://research.libd.org/TREG/"><img src="man/figures/logo.png" align="right" height="139" alt="TREG website" /></a>
 
 <!-- badges: start -->
 
@@ -11,6 +11,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/TREG.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/TREG)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/TREG.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/TREG)
+[![R-universe
+checks](https://bioc.r-universe.dev/TREG/badges/checks)](https://bioc.r-universe.dev/TREG)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/TREG.svg)](http://bioconductor.org/packages/stats/bioc/TREG/)
 [![Bioc
@@ -25,6 +27,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/TREG.svg)](h
 coverage](https://codecov.io/gh/LieberInstitute/TREG/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/TREG?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/TREG/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/TREG/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/TREG/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/TREG/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/TREG)](https://github.com/LieberInstitute/TREG/issues)
 [![GitHub
@@ -35,6 +38,11 @@ pulls](https://img.shields.io/github/issues-pr/LieberInstitute/TREG)](https://gi
 The goal of `TREG` is to help find candidate **Total RNA Expression
 Genes (TREGs)** in single nucleus (or single cell) RNA-seq data.
 
+For more details about TREGs and how we used `TREG` to identify and
+validate them in human brain tissue, check our paper: [Huuki-Myers et
+al., *Genome Biology*,
+2023](https://doi.org/10.1186/s13059-023-03066-w).
+
 ***Note**: TREG is pronounced as a single word and fully capitalized,
 unlike [Regulatory T
 cells](https://en.wikipedia.org/wiki/Regulatory_T_cell), which are known
@@ -43,17 +51,17 @@ to regulatory T cells.*
 
 ### Why are TREGs useful?
 
-The expression of a TREG is proportional to the the overall RNA
-expression in a cell. This relationship can be used to estimate total
-RNA content in cells in assays where only a few genes can be measured,
-such as single-molecule fluorescent in situ hybridization (smFISH).
+The expression of a TREG is proportional to the overall RNA expression
+in a cell. This relationship can be used to estimate total RNA content
+in cells in assays where only a few genes can be measured, such as
+single-molecule fluorescent in situ hybridization (smFISH).
 
 In a smFISH experiment the number of TREG puncta can be used to infer
 the total RNA expression of the cell.
 
-The motivation of this work is to collect data via smFISH in to help
-build better deconvolution algorithms. But may be many other application
-for TREGs in experimental design!
+The motivation of this work is to collect data via smFISH to help build
+better deconvolution algorithms. But there may be many other
+applications for TREGs in experimental design!
 
 <p align="center">
 
@@ -107,18 +115,20 @@ Process</figcaption>
 1.  **Filter for low Proportion Zero genes snRNA-seq dataset:** This is
     facilitated with the functions `get_prop_zero()` and
     `filter_prop_zero()`. snRNA-seq data is notoriously sparse, these
-    functions enrich for genes with more universal expression.
+    functions enrich for genes with more universal expression. By
+    default `get_prop_zero()` uses the `counts` assay, but you can
+    choose another one with its `assay` argument, such as `logcounts`.
 
 2.  **Evaluate genes for Rank Invariance** The nuclei are grouped only
     by cell type. Within each cell type, the mean expression for each
     gene is ranked, the result is a vector (length is the number of
     genes), using the function `rank_group()`. Then the expression of
-    each gene is ranked for each nucleus,the result is a matrix (the
+    each gene is ranked for each nucleus, the result is a matrix (the
     number of nuclei x number of genes), using the function
-    `rank_cells()`.Then the absolute difference between the rank of each
-    nucleus and the mean expression is found, from here the mean of the
-    differences for each gene is calculated, then ranked. These steps
-    are repeated for each group, the result is a matrix of ranks,
+    `rank_cells()`. Then the absolute difference between the rank of
+    each nucleus and the mean expression is found, from here the mean of
+    the differences for each gene is calculated, then ranked. These
+    steps are repeated for each group, the result is a matrix of ranks,
     (number of cell types x number of genes). From here the sum of the
     ranks for each gene are reversed ranked, so there is one final value
     for each gene, the “Rank Invariance” The genes with the highest
@@ -129,8 +139,8 @@ Process</figcaption>
 ## Installation instructions
 
 Get the latest stable `R` release from
-[CRAN](http://cran.r-project.org/). Then install `TREG` using from
-[Bioconductor](http://bioconductor.org/) the following code:
+[CRAN](https://cran.r-project.org/). Then install `TREG` from
+[Bioconductor](https://bioconductor.org/) using the following code:
 
 ``` r
 if (!requireNamespace("BiocManager", quietly = TRUE)) {
@@ -157,7 +167,7 @@ library("TREG")
 ### Proportion Zero Filtering
 
 A TREG gene should be expressed in almost every cell. The set of genes
-should be filtered by maximum Proportion Zero within a groups of cells.
+should be filtered by maximum Proportion Zero within groups of cells.
 
 ``` r
 ## Calculate Proportion Zero in groups defined by a column in colData
@@ -201,50 +211,54 @@ run this yourself to check for any updates on how to cite **TREG**.
 print(citation("TREG"), bibtex = TRUE)
 #> To cite package 'TREG' in publications use:
 #> 
-#>   Huuki-Myers LA, Collado-Torres L (2023). _TREG: a R/Bioconductor
+#>   Huuki-Myers LA, Collado-Torres L (2026). _TREG: a R/Bioconductor
 #>   package to identify Total RNA Expression Genes_.
-#>   doi:10.18129/B9.bioc.TREG <https://doi.org/10.18129/B9.bioc.TREG>,
+#>   doi:10.18129/B9.bioc.TREG <https://doi.org/10.18129/B9.bioc.TREG>.
 #>   https://github.com/LieberInstitute/TREG/TREG - R package version
-#>   1.5.1, <http://www.bioconductor.org/packages/TREG>.
+#>   1.19.4, <https://bioconductor.org/packages/TREG>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {TREG: a R/Bioconductor package to identify Total RNA Expression Genes},
 #>     author = {Louise A. Huuki-Myers and Leonardo Collado-Torres},
-#>     year = {2023},
-#>     url = {http://www.bioconductor.org/packages/TREG},
-#>     note = {https://github.com/LieberInstitute/TREG/TREG - R package version 1.5.1},
+#>     year = {2026},
+#>     url = {https://bioconductor.org/packages/TREG},
+#>     note = {https://github.com/LieberInstitute/TREG/TREG - R package version 1.19.4},
 #>     doi = {10.18129/B9.bioc.TREG},
 #>   }
 #> 
 #>   Huuki-Myers LA, Montgomery KD, Kwon SH, Page SC, Hicks SC, Maynard
-#>   KR, Collado-Torres L (2022). "Data Driven Identification of Total RNA
-#>   Expression Genes "TREGs" for estimation of RNA abundance in
-#>   heterogeneous cell types." _bioRxiv_. doi:10.1101/2022.04.28.489923
-#>   <https://doi.org/10.1101/2022.04.28.489923>,
-#>   <https://doi.org/10.1101/2022.04.28.489923>.
+#>   KR, Collado-Torres L (2023). "Data-driven identification of total RNA
+#>   expression genes for estimation of RNA abundance in heterogeneous
+#>   cell types highlighted in brain tissue." _Genome Biology_, *24*(1),
+#>   233. doi:10.1186/s13059-023-03066-w
+#>   <https://doi.org/10.1186/s13059-023-03066-w>.
+#>   <https://doi.org/10.1186/s13059-023-03066-w>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Article{,
-#>     title = {Data Driven Identification of Total RNA Expression Genes "TREGs" for estimation of RNA abundance in heterogeneous cell types},
-#>     author = {Louise A. Huuki-Myers and Kelsey D. Montgomery and Sang Ho. Kwon and Stephanie C. Page and Stephanie C. Hicks and Kristen R. Maynard and Leonardo Collado-Torres},
-#>     year = {2022},
-#>     journal = {bioRxiv},
-#>     doi = {10.1101/2022.04.28.489923},
-#>     url = {https://doi.org/10.1101/2022.04.28.489923},
+#>     title = {Data-driven identification of total RNA expression genes for estimation of RNA abundance in heterogeneous cell types highlighted in brain tissue},
+#>     author = {Louise A. Huuki-Myers and Kelsey D. Montgomery and Sang Ho Kwon and Stephanie C. Page and Stephanie C. Hicks and Kristen R. Maynard and Leonardo Collado-Torres},
+#>     year = {2023},
+#>     journal = {Genome Biology},
+#>     volume = {24},
+#>     number = {1},
+#>     pages = {233},
+#>     doi = {10.1186/s13059-023-03066-w},
+#>     url = {https://doi.org/10.1186/s13059-023-03066-w},
 #>   }
 ```
 
-Please note that the `TREG` was only made possible thanks to many other
-R and bioinformatics software authors, which are cited either in the
+Please note that `TREG` was only made possible thanks to many other R
+and bioinformatics software authors, which are cited either in the
 vignettes and/or the paper(s) describing this package.
 
 ## Code of Conduct
 
 Please note that the `TREG` project is released with a [Contributor Code
-of Conduct](http://bioconductor.org/about/code-of-conduct/). By
+of Conduct](https://bioconductor.org/about/code-of-conduct/). By
 contributing to this project, you agree to abide by its terms.
 
 ## Development tools
@@ -256,11 +270,11 @@ contributing to this project, you agree to abide by its terms.
   *[rcmdcheck](https://CRAN.R-project.org/package=rcmdcheck)* customized
   to use [Bioconductor’s docker
   containers](https://www.bioconductor.org/help/docker/) and
-  *[BiocCheck](https://bioconductor.org/packages/3.17/BiocCheck)*.
+  *[BiocCheck](https://bioconductor.org/packages/3.24/BiocCheck)*.
 - Code coverage assessment is possible thanks to
   [codecov](https://codecov.io/gh) and
   *[covr](https://CRAN.R-project.org/package=covr)*.
-- The [documentation website](http://LieberInstitute.github.io/TREG) is
+- The [documentation website](https://research.libd.org/TREG/) is
   automatically updated thanks to
   *[pkgdown](https://CRAN.R-project.org/package=pkgdown)*.
 - The code is styled automatically thanks to
@@ -272,4 +286,4 @@ contributing to this project, you agree to abide by its terms.
 For more details, check the `dev` directory.
 
 This package was developed using
-*[biocthis](https://bioconductor.org/packages/3.17/biocthis)*.
+*[biocthis](https://bioconductor.org/packages/3.24/biocthis)*.

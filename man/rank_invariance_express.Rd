@@ -37,9 +37,9 @@ rank_invariance_express(sce_zero_test, group_col = "group")
 rank_invariance_express(sce_zero_test, group_col = "cellType")
 }
 \seealso{
-Other invariance functions: 
-\code{\link{rank_cells}()},
-\code{\link{rank_group}()},
-\code{\link{rank_invariance}()}
+Other invariance functions:
+\code{\link[=rank_cells]{rank_cells()}},
+\code{\link[=rank_group]{rank_group()}},
+\code{\link[=rank_invariance]{rank_invariance()}}
 }
 \concept{invariance functions}
