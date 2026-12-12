@@ -1,3 +1,12 @@
+# TREG 1.19.4
+
+NEW FEATURES
+
+* `get_prop_zero()` has a new `assay` argument to compute the proportion of
+zeros with an assay other than `counts`, such as `logcounts`. It defaults to
+`counts`, so existing code gives the same results. Resolves
+<https://github.com/LieberInstitute/TREG/issues/12>.
+
 # TREG 1.19.3
 
 SIGNIFICANT USER-VISIBLE CHANGES

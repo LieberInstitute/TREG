@@ -9,6 +9,7 @@ export(rank_invariance_express)
 import(SummarizedExperiment)
 importFrom(Matrix,rowMeans)
 importFrom(SummarizedExperiment,
+  assay,
   assayNames,
   assays,
   colData

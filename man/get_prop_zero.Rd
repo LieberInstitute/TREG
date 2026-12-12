@@ -4,7 +4,7 @@
 \alias{get_prop_zero}
 \title{Get the Proportion of Zero Counts for Each Gene in Each Group}
 \usage{
-get_prop_zero(sce, group_col = "cellType")
+get_prop_zero(sce, group_col = "cellType", assay = "counts")
 }
 \arguments{
 \item{sce}{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment-class} object}
@@ -12,6 +12,12 @@ get_prop_zero(sce, group_col = "cellType")
 \item{group_col}{name of the column in the
 \link[SummarizedExperiment:SummarizedExperiment-class]{colData()} of \code{sce}
 that defines the group of interest.}
+
+\item{assay}{A \code{character(1)} specifying the name of the
+\link[SummarizedExperiment:SummarizedExperiment-class]{assay()} in the
+\code{sce} object to use to compute the proportion of zeros. Defaults to \code{counts}.
+Other assays where 0 values also mean that the gene was not detected, such as
+\code{logcounts} computed with a pseudo-count of 1, can be used too.}
 }
 \value{
 A \code{data.frame()} containing proportion of zero counts, genes as rows,
@@ -20,6 +26,8 @@ groups as columns.
 \description{
 This function calculates the Proportion Zero for each gene in each user defined group.
 Proportion Zero = number of zero counts for a gene for a group of cells/number of cells in the group.
+By default it uses the \code{counts} assay, but you can use any other assay
+where a 0 means that the gene was not detected, such as \code{logcounts}.
 }
 \details{
 For more information about calculating Proportion Zero, check equation 1 from
@@ -37,6 +45,9 @@ get_prop_zero(sce_zero_test, group_col = "group")
 
 ## Groups with missing levels will be dropped
 get_prop_zero(sce_zero_test, group_col = "cellType_na")
+
+## Use another assay where 0 values also mean that the gene was not detected
+get_prop_zero(sce_zero_test, assay = "logcounts")
 }
 \seealso{
 Other Proportion Zero functions:

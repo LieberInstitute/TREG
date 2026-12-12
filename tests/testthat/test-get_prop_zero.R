@@ -5,7 +5,13 @@ test_that("Bad Inputs Throw Error", {
     ## wrong input format
     expect_error(get_prop_zero(sce = bad_input))
 
-    ## TODO Input w/o counts assay
+    ## assay that is not in sce
+    expect_error(get_prop_zero(sce = sce_zero_test, assay = "NOT_THERE"))
+
+    ## input without the default counts assay
+    sce_no_counts <- sce_zero_test
+    SummarizedExperiment::assay(sce_no_counts, "counts") <- NULL
+    expect_error(get_prop_zero(sce = sce_no_counts))
 
     ## bad column name
     expect_error(get_prop_zero(sce = sce_zero_test, group_col = "NOT_THERE"))
@@ -23,4 +29,19 @@ test_that("Output is good", {
 
 test_that("Empty Levels Warn", {
     expect_warning(get_prop_zero(sce_zero_test, group_col = "cellType_na"))
+})
+
+
+test_that("Other assays can be used", {
+    ## logcounts are 0 when counts are 0, so the proportions match
+    expect_equal(
+        get_prop_zero(sce = sce_zero_test, assay = "logcounts"),
+        get_prop_zero(sce = sce_zero_test)
+    )
+
+    ## an assay with different zeros gives different proportions
+    sce_shift <- sce_zero_test
+    SummarizedExperiment::assay(sce_shift, "shifted") <-
+        SummarizedExperiment::assay(sce_shift, "counts") + 1
+    expect_true(all(get_prop_zero(sce = sce_shift, assay = "shifted") == 0))
 })
