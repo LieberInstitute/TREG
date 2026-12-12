@@ -12,7 +12,7 @@ c(
             as.person("Leonardo Collado-Torres")
         ),
         year = format(Sys.Date(), "%Y"),
-        url = "http://www.bioconductor.org/packages/TREG",
+        url = "https://bioconductor.org/packages/TREG",
         note = pkgVer('TREG'),
         doi = '10.18129/B9.bioc.TREG'
     ),
