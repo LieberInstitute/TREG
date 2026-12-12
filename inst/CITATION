@@ -7,7 +7,7 @@ pkgVer <- function(pkg) {
 c(
     bibentry(bibtype="manual",
         title = "TREG: a R/Bioconductor package to identify Total RNA Expression Genes",
-        author = personList(
+        author = c(
             as.person("Louise A. Huuki-Myers"),
             as.person("Leonardo Collado-Torres")
         ),
@@ -17,19 +17,22 @@ c(
         doi = '10.18129/B9.bioc.TREG'
     ),
     bibentry(bibtype="article",
-        title = 'Data Driven Identification of Total RNA Expression Genes "TREGs" for estimation of RNA abundance in heterogeneous cell types',
-        author = personList(
+        title = "Data-driven identification of total RNA expression genes for estimation of RNA abundance in heterogeneous cell types highlighted in brain tissue",
+        author = c(
             as.person("Louise A. Huuki-Myers"),
             as.person("Kelsey D. Montgomery"),
-            as.person("Sang Ho. Kwon"),
+            as.person("Sang Ho Kwon"),
             as.person("Stephanie C. Page"),
             as.person("Stephanie C. Hicks"),
             as.person("Kristen R. Maynard"),
             as.person("Leonardo Collado-Torres")
         ),
-        year = 2022,
-        journal = "bioRxiv",
-        doi = "10.1101/2022.04.28.489923",
-        url = "https://doi.org/10.1101/2022.04.28.489923"
+        year = 2023,
+        journal = "Genome Biology",
+        volume = 24,
+        number = 1,
+        pages = 233,
+        doi = "10.1186/s13059-023-03066-w",
+        url = "https://doi.org/10.1186/s13059-023-03066-w"
     )
 )

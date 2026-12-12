@@ -1,3 +1,13 @@
+# TREG 1.19.1
+
+BUG FIXES
+
+* `citation("TREG")` now cites the published version of the TREG paper:
+Huuki-Myers et al., _Genome Biology_ 24, 233 (2023),
+<https://doi.org/10.1186/s13059-023-03066-w>, instead of the 2022 bioRxiv
+preprint. Resolves <https://github.com/LieberInstitute/TREG/issues/13>.
+* `inst/CITATION` now uses `c()` instead of the deprecated `personList()`.
+
 # TREG 0.99.0
 
 NEW FEATURES
