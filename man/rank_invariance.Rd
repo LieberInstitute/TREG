@@ -33,9 +33,9 @@ rank_invar_test <- rank_invariance(group_rank_test, cell_rank_test)
 sort(rank_invar_test, decreasing = TRUE)
 }
 \seealso{
-Other invariance functions: 
-\code{\link{rank_cells}()},
-\code{\link{rank_group}()},
-\code{\link{rank_invariance_express}()}
+Other invariance functions:
+\code{\link[=rank_cells]{rank_cells()}},
+\code{\link[=rank_group]{rank_group()}},
+\code{\link[=rank_invariance_express]{rank_invariance_express()}}
 }
 \concept{invariance functions}

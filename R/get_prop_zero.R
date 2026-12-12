@@ -33,24 +33,15 @@
 #' @family Proportion Zero functions
 get_prop_zero <- function(sce, group_col = "cellType") {
     ## Error checks
-    stopifnot(inherits(sce, "SummarizedExperiment"))
-    stopifnot("counts" %in% SummarizedExperiment::assayNames(sce))
-    stopifnot(group_col %in% colnames(colData(sce)))
-
-    # ## Check for empty levels in grouping col
-    # if (is.factor(sce[[group_col]]) & any(table(sce[[group_col]]) == 0)) {
-    #     warning("Empty Levels in group_col: ", group_col)
-    # }
+    .check_sce(sce)
+    .check_assay(sce, "counts")
+    .check_group_col(sce, group_col)
 
     ## Check for empty levels in grouping col
-    if (is.factor(sce[[group_col]]) & any(table(sce[[group_col]]) == 0)) {
-        warning("Dropping Empty Levels in group_col: ", group_col)
-        sce[[group_col]] <- droplevels(sce[[group_col]])
-    }
+    sce <- .drop_empty_levels(sce, group_col)
 
     gene_propZero <- purrr::map_dfc(rafalib::splitit(sce[[group_col]]), function(indx) {
         sce_group <- sce[, indx, drop = FALSE]
-        # message(ncol(sce_group))
         # TODO test with removing as.matrix, what breaks?
         prop_zero <- rowSums(as.matrix(assays(sce_group)$counts) == 0) / ncol(sce_group)
         return(prop_zero)

@@ -39,7 +39,7 @@ get_prop_zero(sce_zero_test, group_col = "group")
 get_prop_zero(sce_zero_test, group_col = "cellType_na")
 }
 \seealso{
-Other Proportion Zero functions: 
-\code{\link{filter_prop_zero}()}
+Other Proportion Zero functions:
+\code{\link[=filter_prop_zero]{filter_prop_zero()}}
 }
 \concept{Proportion Zero functions}

@@ -1,3 +1,16 @@
+# TREG 1.19.3
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `TREG` now uses `cli` and `rlang` for its error and warning messages,
+following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. The input checks that
+used `stopifnot()` now explain what was expected, and errors about
+`group_col` or `assay` list the available `colData()` columns or assays.
+* `rank_cells()`, `rank_group()`, and `rank_invariance_express()` now check
+that `sce` is a `SummarizedExperiment` object, like `get_prop_zero()` does.
+The warning about dropped empty levels of `group_col` now lists them.
+
 # TREG 1.19.2
 
 MINOR IMPROVEMENTS
