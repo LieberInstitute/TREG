@@ -36,10 +36,14 @@ knitr::opts_chunk$set(
 The goal of `TREG` is to help find candidate **Total RNA Expression Genes (TREGs)**
 in single nucleus (or single cell) RNA-seq data.
 
+For more details about TREGs and how we used `TREG` to identify and validate
+them in human brain tissue, check our paper:
+[Huuki-Myers et al., _Genome Biology_, 2023](https://doi.org/10.1186/s13059-023-03066-w).
+
 _**Note**: TREG is pronounced as a single word and fully capitalized, unlike [Regulatory T cells](https://en.wikipedia.org/wiki/Regulatory_T_cell), which are known as "Tregs" (pronounced "T-regs"). The work described here is unrelated to regulatory T cells._
 
 ### Why are TREGs useful?
-The expression of a TREG is proportional to the the overall RNA expression in a
+The expression of a TREG is proportional to the overall RNA expression in a
 cell. This relationship can be used to estimate total RNA content in cells in 
 assays where only a few genes can be measured, such as single-molecule 
 fluorescent in situ hybridization (smFISH). 
@@ -47,8 +51,8 @@ fluorescent in situ hybridization (smFISH).
 In a smFISH experiment the number of TREG puncta can be used to infer the total
 RNA expression of the cell.
 
-The motivation of this work is to collect data via smFISH in to help build better 
-deconvolution algorithms. But may be many other application for TREGs in 
+The motivation of this work is to collect data via smFISH to help build better 
+deconvolution algorithms. But there may be many other applications for TREGs in 
 experimental design!
 
 <p align="center">
@@ -79,14 +83,15 @@ considered for the candidate TREGs, and may need to be validated experimentally.
 1. **Filter for low Proportion Zero genes snRNA-seq dataset:** This is 
 facilitated with the functions `get_prop_zero()` and `filter_prop_zero()`.
 snRNA-seq data is notoriously sparse, these functions enrich for genes with more
-universal expression.
+universal expression. By default `get_prop_zero()` uses the `counts` assay, but
+you can choose another one with its `assay` argument, such as `logcounts`.
 
 2.  **Evaluate genes for Rank Invariance** The nuclei are grouped only
 by cell type. Within each cell type, the mean expression for each
 gene is ranked, the result is a vector (length is the number of
 genes), using the function `rank_group()`. Then the expression of each gene is 
-ranked for each nucleus,the result is a matrix (the number of nuclei x number
-of genes), using the function `rank_cells()`.Then the absolute difference 
+ranked for each nucleus, the result is a matrix (the number of nuclei x number
+of genes), using the function `rank_cells()`. Then the absolute difference 
 between the rank of each nucleus and the mean expression is found, from here 
 the mean of the differences for each gene is calculated, then ranked. 
 These steps are repeated for each group, the result is a matrix of ranks, (number of cell
@@ -98,7 +103,7 @@ considered good candidates as TREGs. This is calculated with `rank_invariance_ex
 
 ## Installation instructions
 
-Get the latest stable `R` release from [CRAN](https://cran.r-project.org/). Then install `TREG` using from [Bioconductor](https://bioconductor.org/) the following code:
+Get the latest stable `R` release from [CRAN](https://cran.r-project.org/). Then install `TREG` from [Bioconductor](https://bioconductor.org/) using the following code:
 
 ```{r 'install', eval = FALSE}
 if (!requireNamespace("BiocManager", quietly = TRUE)) {
@@ -113,6 +118,7 @@ And the development version from [GitHub](https://github.com/LieberInstitute/TRE
 ```{r 'install_dev', eval = FALSE}
 BiocManager::install("LieberInstitute/TREG")
 ```
+
 ## Example
 
 ```{r `libraries`, message = FALSE, warning=FALSE}
@@ -122,8 +128,8 @@ library("TREG")
 
 
 ### Proportion Zero Filtering  
-A  TREG gene should be expressed in almost every cell. The set of
-genes should be filtered by maximum Proportion Zero within a groups of cells.
+A TREG gene should be expressed in almost every cell. The set of
+genes should be filtered by maximum Proportion Zero within groups of cells.
 
 ```{r calc_prop_zero, eval = requireNamespace('TREG')}
 ## Calculate Proportion Zero in groups defined by a column in colData
@@ -157,7 +163,7 @@ run this yourself to check for any updates on how to cite __TREG__.
 print(citation("TREG"), bibtex = TRUE)
 ```
 
-Please note that the `TREG` was only made possible thanks to many other R and bioinformatics software authors, which are cited either in the vignettes and/or the paper(s) describing this package.
+Please note that `TREG` was only made possible thanks to many other R and bioinformatics software authors, which are cited either in the vignettes and/or the paper(s) describing this package.
 
 ## Code of Conduct
 
