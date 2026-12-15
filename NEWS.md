@@ -1,3 +1,10 @@
+# TREG 1.19.5
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Added Nicholas J. Eagles (@Nick-Eagles) as a contributor (`ctb`). Nick
+helps maintain `TREG`.
+
 # TREG 1.19.4
 
 NEW FEATURES

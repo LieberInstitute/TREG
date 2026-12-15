@@ -1,8 +1,8 @@
 Package: TREG
 Title: Tools for finding Total RNA Expression Genes in single nucleus RNA-seq
     data
-Version: 1.19.4
-Date: 2026-12-12
+Version: 1.19.5
+Date: 2026-12-15
 Authors@R: 
     c(person(given = "Louise",
            family = "Huuki-Myers",
@@ -10,7 +10,9 @@ Authors@R:
            email = "lahuuki@gmail.com",
            comment = c(ORCID = "0000-0001-5148-3602")),
     person("Leonardo", "Collado-Torres", role = c("ctb"), 
-    email = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X"))
+    email = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X")),
+    person("Nicholas", "Eagles", role = "ctb",
+    email = "nickeagles77@gmail.com", comment = c(ORCID = "0000-0002-9808-5254"))
     )
 Description: RNA abundance and cell size parameters could improve RNA-seq
     deconvolution algorithms to more accurately estimate cell type proportions
