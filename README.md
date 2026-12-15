@@ -32,7 +32,7 @@ status](https://github.com/LieberInstitute/TREG/actions/workflows/check-bioc.yml
 issues](https://img.shields.io/github/issues/LieberInstitute/TREG)](https://github.com/LieberInstitute/TREG/issues)
 [![GitHub
 pulls](https://img.shields.io/github/issues-pr/LieberInstitute/TREG)](https://github.com/LieberInstitute/TREG/pulls)
-[![DOI](https://zenodo.org/badge/391101988.svg)](https://zenodo.org/badge/latestdoi/391101988)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6363649.svg)](https://doi.org/10.5281/zenodo.6363649)
 <!-- badges: end -->
 
 The goal of `TREG` is to help find candidate **Total RNA Expression
